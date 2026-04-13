@@ -1,6 +1,6 @@
 # [Backstage](https://backstage.io)
 
-This is your newly scaffolded Backstage App, Good Luck!
+This is a newly scaffolded Backstage App.
 
 To start the app, run:
 

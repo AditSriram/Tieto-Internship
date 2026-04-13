@@ -1,0 +1,57 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: guest
+spec:
+  memberOf: [guests]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: ajinkya-sabale
+spec:
+  profile:
+    displayName: Ajinkya Sabale
+  memberOf: [team-swan]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: adit
+spec:
+  profile:
+    displayName: Adit
+  memberOf: [team-orchid]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: bob
+spec:
+  profile:
+    displayName: Bob
+  memberOf: [team-lily]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: 000
+spec:
+  profile:
+    displayName: 000
+  memberOf: [team-lily]
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: jacob
+spec:
+  profile:
+    displayName: Jacob
+  memberOf: [team-lily]

@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-orchid
+  description: This team is responsible for testing applications
+spec:
+  type: team
+  parent: healthsuite
+  children: []
+  profile:
+    displayName: Team Orchid
+  members:
+    - adit

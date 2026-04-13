@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: create-team-template-location
+  description: Points to the canonical create-team scaffolder template
+spec:
+  type: file
+  targets:
+    - ./template.yaml

@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-swan
+spec:
+  type: team
+  children: []
+  profile:
+    displayName: Team Swan

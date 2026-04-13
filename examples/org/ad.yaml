@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: ad
+  description: Development
+spec:
+  type: team
+  parent: healthsuite
+  children: []
+  profile:
+    displayName: A
+  members:
+    - hello
+    - bob

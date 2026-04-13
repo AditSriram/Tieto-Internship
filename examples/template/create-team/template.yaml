@@ -1,0 +1,64 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: create-team
+  title: Create Team Group
+  description: Create a Backstage team group in PostgreSQL-backed storage without creating a PR
+spec:
+  owner: healthsuite
+  type: resource
+
+  parameters:
+    - title: Team Details
+      required:
+        - teamName
+        - displayName
+        - description
+      properties:
+        teamName:
+          title: Team Name
+          type: string
+          description: 'Backstage group name, lowercase with hyphens only (example: team-swan)'
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+        displayName:
+          title: Display Name
+          type: string
+          description: Human-friendly team name shown in Backstage
+        description:
+          title: Description
+          type: string
+          description: What this team is responsible for
+        parent:
+          title: Parent Group
+          type: string
+          description: Existing parent group name
+          default: healthsuite
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+        members:
+          title: Team Members (User entity names)
+          type: array
+          description: Add existing Backstage user names (for example guest, ajinkya-sabale)
+          items:
+            type: string
+          default: []
+
+  steps:
+    - id: create-team-group
+      name: Create PostgreSQL-backed team group
+      action: local:create-team-group
+      input:
+        teamName: ${{ parameters.teamName }}
+        displayName: ${{ parameters.displayName }}
+        description: ${{ parameters.description }}
+        parent: ${{ parameters.parent }}
+        members: ${{ parameters.members }}
+
+  output:
+    links:
+      - title: Open Group in Catalog
+        url: /catalog/default/group/${{ parameters.teamName }}
+    text:
+      - title: Storage
+        content: ${{ steps.create-team-group.output.storage }}
+      - title: Entity Ref
+        content: ${{ steps.create-team-group.output.entityRef }}

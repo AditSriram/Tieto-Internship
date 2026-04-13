@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-mustang
+  description: Automation team
+spec:
+  type: team
+  parent: healthsuite
+  children: []
+  profile:
+    displayName: Team Mustang
+  members:
+    - adit

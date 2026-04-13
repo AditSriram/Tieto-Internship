@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: ${{ values.teamName }}
+  description: ${{ values.description }}
+spec:
+  type: team
+  parent: ${{ values.parent }}
+  profile:
+    displayName: ${{ values.displayName }}

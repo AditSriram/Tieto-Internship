@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-lily
+  description: Automation team
+spec:
+  type: team
+  parent: guests
+  children: []
+  profile:
+    displayName: Team Lily
+  members:
+    - bob
+    - jacob
+    - adit

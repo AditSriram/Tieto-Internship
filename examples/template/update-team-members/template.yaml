@@ -1,0 +1,63 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: update-team-members
+  title: Update Team Members
+  description: Add, remove, or replace members in an existing PostgreSQL-backed Backstage team group
+spec:
+  owner: healthsuite
+  type: resource
+
+  parameters:
+    - title: Update Team Membership
+      required:
+        - teamName
+        - operation
+        - members
+      properties:
+        teamName:
+          title: Team
+          type: string
+          description: Select an existing PostgreSQL-backed Backstage team group
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+              spec.type: team
+              metadata.tags: postgres-managed
+        operation:
+          title: Operation
+          type: string
+          description: Choose how to change membership
+          default: add
+          enum:
+            - add
+            - remove
+            - replace
+          enumNames:
+            - Add members
+            - Remove members
+            - Replace all members
+        members:
+          title: Members
+          type: array
+          description: User entity names to apply for the selected operation
+          items:
+            type: string
+
+  steps:
+    - id: update-team-members
+      name: Manage team members
+      action: local:add-team-members
+      input:
+        teamName: ${{ parameters.teamName }}
+        operation: ${{ parameters.operation }}
+        members: ${{ parameters.members }}
+
+  output:
+    links:
+      - title: Open Group in Catalog
+        url: /catalog/default/group/${{ steps.update-team-members.output.groupName }}
+    text:
+      - title: Storage
+        content: ${{ steps.update-team-members.output.storage }}

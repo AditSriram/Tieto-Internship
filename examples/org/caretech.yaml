@@ -1,0 +1,7 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: caretech
+spec:
+  type: team
+  children: [healthsuite,welfare,spc,ddc]

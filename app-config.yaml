@@ -1,0 +1,186 @@
+app:
+  title: Scaffolded Backstage App
+  baseUrl: http://localhost:3000
+
+organization:
+  name: My Company
+
+backend:
+  # Used for enabling authentication, secret is shared by all backend plugins
+  # See https://backstage.io/docs/auth/service-to-service-auth for
+  # information on the format
+  # auth:
+  #   keys:
+  #     - secret: ${BACKEND_SECRET}
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+    # Uncomment the following host directive to bind to specific interfaces
+    # host: 127.0.0.1
+  csp:
+    connect-src: ["'self'", 'http:', 'https:']
+    # Content-Security-Policy directives follow the Helmet format: https://helmetjs.github.io/#reference
+    # Default Helmet Content-Security-Policy values can be removed by setting the key to false
+  cors:
+    origin:
+      - http://localhost:3000
+      - http://127.0.0.1:3000
+    methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
+    credentials: true
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      database: ${POSTGRES_DATABASE}
+  # workingDirectory: /tmp # Use this to configure a working directory for the scaffolder, defaults to the OS temp-dir
+
+integrations:
+  github:
+    - host: github.com
+      # This is a Personal Access Token or PAT from GitHub. You can find out how to generate this token, and more information
+      # about setting up the GitHub integration here: https://backstage.io/docs/integrations/github/locations#configuration
+      token: ${GITHUB_TOKEN}
+    ### Example for how to add your GitHub Enterprise instance using the API:
+    # - host: ghe.example.net
+    #   apiBaseUrl: https://ghe.example.net/api/v3
+    #   token: ${GHE_TOKEN}
+
+proxy:
+  ### Example for how to add a proxy endpoint for the frontend.
+  ### A typical reason to do this is to handle HTTPS and CORS for internal services.
+  # endpoints:
+  #   '/test':
+  #     target: 'https://example.com'
+  #     changeOrigin: true
+
+# Reference documentation http://backstage.io/docs/features/techdocs/configuration
+# Note: After experimenting with basic setup, use CI/CD to generate docs
+# and an external cloud storage when deploying TechDocs for production use-case.
+# https://backstage.io/docs/features/techdocs/how-to-guides#how-to-migrate-from-techdocs-basic-to-recommended-deployment-approach
+techdocs:
+  builder: 'local' # Alternatives - 'external'
+  generator:
+    runIn: 'docker' # Alternatives - 'local'
+  publisher:
+    type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
+
+auth:
+  # see https://backstage.io/docs/auth/ to learn about auth providers
+  environment: development
+  providers:
+    guest: {}
+    microsoft:
+      development:
+        # Entra app used for interactive sign-in (Guest/Microsoft/Azure DevOps card).
+        clientId: ${AUTH_MICROSOFT_CLIENT_ID}
+        clientSecret: ${AUTH_MICROSOFT_CLIENT_SECRET}
+        tenantId: ${AUTH_MICROSOFT_TENANT_ID}
+        signIn:
+          resolvers:
+            - resolver: emailMatchingUserEntityProfileEmail
+            - resolver: emailLocalPartMatchingUserEntityName
+
+scaffolder:
+  # see https://backstage.io/docs/features/software-templates/configuration for software template options
+
+catalog:
+  import:
+    entityFilename: catalog-info.yaml
+    pullRequestBranchName: backstage-integration
+
+  rules:
+    - allow: [Component, System, API, Resource, Location, User, Group, Template]
+
+  # Sync ADO/Azure users and groups from Microsoft Graph (Entra ID)
+  providers:
+    microsoftGraphOrg:
+      default:
+        # Separate app registration recommended for least privilege.
+        tenantId: ${GRAPH_MICROSOFT_TENANT_ID}
+        clientId: ${GRAPH_MICROSOFT_CLIENT_ID}
+        clientSecret: ${GRAPH_MICROSOFT_CLIENT_SECRET}
+        user:
+          filter: accountEnabled eq true and userType eq 'member'
+        group:
+          filter: securityEnabled eq false or mailEnabled eq true
+        schedule:
+          frequency: { minutes: 30 }
+          timeout: { minutes: 5 }
+
+  # LDAP / Active Directory user and group sync
+  # Fill in the values below and uncomment to import AD users and groups
+  # into the Backstage catalog. The imported User entities will include
+  # profile fields such as username, email, and display name, plus AD
+  # annotations like title, department, office, and phone numbers.
+  #
+  # providers:
+  #   ldapOrg:
+  #     default:
+  #       target: ldaps://ad.company.com
+  #       bind:
+  #         dn: CN=backstage-reader,OU=Service Accounts,DC=company,DC=com
+  #         secret: ${LDAP_BIND_PASSWORD}
+  #       users:
+  #         - dn: OU=Users,DC=company,DC=com
+  #           options:
+  #             filter: (&(objectClass=user)(memberOf=CN=BackstageUsers,OU=Groups,DC=company,DC=com))
+  #           map:
+  #             rdn: cn
+  #             name: sAMAccountName
+  #             displayName: displayName
+  #             description: description
+  #             email: mail
+  #             picture: thumbnailPhoto
+  #             memberOf: memberOf
+  #       groups:
+  #         - dn: OU=Groups,DC=company,DC=com
+  #           options:
+  #             filter: (&(objectClass=group)(cn=Backstage*))
+  #           map:
+  #             rdn: cn
+  #             name: cn
+  #             displayName: displayName
+  #             description: description
+  #             type: groupType
+  #             memberOf: memberOf
+  #             members: member
+  #       schedule:
+  #         frequency: { minutes: 30 }
+  #         timeout: { minutes: 3 }
+
+  locations:
+    - type: file
+      target: ../../examples/org/catalog-info.yaml
+
+    - type: file
+      target: ../../examples/entities.yaml
+
+    - type: file
+      target: ../../examples/template/create-team/template.yaml
+
+    - type: file
+      target: ../../examples/template/update-team-members/template.yaml
+
+
+    ## Uncomment these lines to add more example data
+    # - type: url
+    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/all.yaml
+
+    ## Uncomment these lines to add an example org
+    # - type: url
+    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/acme-corp.yaml
+    #   rules:
+    #     - allow: [User, Group]
+
+kubernetes:
+  # see https://backstage.io/docs/features/kubernetes/configuration for kubernetes configuration options
+
+# see https://backstage.io/docs/permissions/getting-started for more on the permission framework
+permission:
+  # setting this to `false` will disable permissions
+  enabled: true
+
+

@@ -1,0 +1,56 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: health-platform
+  description: Core Health Platform
+spec:
+  owner: team-swan
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: patient-service
+  description: Handles patient management
+spec:
+  type: service
+  lifecycle: production
+  owner: team-swan
+  system: health-platform
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: patient-api
+  description: API for patient management
+spec:
+  type: openapi
+  lifecycle: production
+  owner: team-swan
+  system: health-platform
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Patient API
+      version: 1.0.0
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: create-team-template-location
+  description: Points to the create-team scaffolder template
+spec:
+  type: file
+  target: ./template/create-team/template.yaml
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: update-team-members-template-location
+  description: Points to the update-team-members scaffolder template
+spec:
+  type: file
+  target: ./template/update-team-members/template.yaml

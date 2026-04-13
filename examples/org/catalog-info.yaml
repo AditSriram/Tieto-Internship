@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: org-entities
+  description: Collects all org User and Group entities
+spec:
+  type: file
+  targets:
+    - ./team-lily.yaml
+    - ./ad.yaml
+    - ./team-mustang.yaml
+    - ./team-orchid.yaml
+    - ./guests.yaml
+    - ./users.yaml
+    - ./tieto.yaml
+    - ./caretech.yaml
+    - ./healthsuite.yaml
+    - ./team-swan.yaml

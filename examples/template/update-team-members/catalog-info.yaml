@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: update-team-members-template-location
+  description: Points to update-team-members scaffolder template
+spec:
+  type: file
+  targets:
+    - ./template.yaml
